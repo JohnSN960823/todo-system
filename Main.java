@@ -1,4 +1,3 @@
-
 import java.util.Scanner;
 
 public class Main {
@@ -7,22 +6,23 @@ public class Main {
         TaskManager manager = new TaskManager();
 
         while (true) {
+            System.out.println("");
             System.out.println("========================");
-            System.out.println("   待辦事項管理系統");
+            System.out.println("     To-Do List Manager");
             System.out.println("========================");
-            System.out.println("1. 新增任務");
-            System.out.println("2. 顯示任務");
-            System.out.println("3. 完成任務");
-            System.out.println("4. 刪除任務");
-            System.out.println("0. 離開系統");
-            System.out.print("請輸入選項：");
+                System.out.println("1. Add Task");
+            System.out.println("2. Show Tasks");
+            System.out.println("3. Complete Task");
+            System.out.println("4. Delete Task");
+            System.out.println("0. Exit");
+            System.out.print("Please enter your choice:");
 
             int choice = sc.nextInt();
             sc.nextLine();
 
             switch (choice) {
                 case 1:
-                    System.out.print("請輸入任務：");
+                    System.out.print("Enter task:");
                     String task = sc.nextLine();
                     manager.addTask(task);
                     break;
@@ -32,23 +32,23 @@ public class Main {
                     break;
 
                 case 3:
-                    System.out.print("請輸入完成任務編號：");
+                    System.out.print("Enter task number to complete:");
                     int done = sc.nextInt();
                     manager.completeTask(done - 1);
                     break;
 
                 case 4:
-                    System.out.print("請輸入刪除任務編號：");
+                    System.out.print("Enter task number to delete:");
                     int del = sc.nextInt();
                     manager.deleteTask(del - 1);
                     break;
 
                 case 0:
-                    System.out.println("系統已離開");
+                    System.out.println("System exited.");
                     return;
 
                 default:
-                    System.out.println("輸入錯誤");
+                    System.out.println("Invalid input.");
             }
         }
     }
